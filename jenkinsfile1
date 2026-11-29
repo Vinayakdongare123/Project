@@ -11,16 +11,16 @@ pipeline {
         }
         stage('Build') {
             steps {
-                sh 'mvn clean'      
+                sh 'mvn clean package'      
                 echo " building successful"
             }
         }
         stage('Test') {
             steps {
                 withSonarQubeEnv(credentialsId: 'sonar-tokan') {
-                  sh '''mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                    sh '''mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                      -Dsonar.projectKey=Myproject 
-                     -Dsonar.projectName='Myproject' 
+                     -Dsonar.projectName='Myproject''' 
                 } 
                 echo " testing successful"
             }
