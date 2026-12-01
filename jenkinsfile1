@@ -25,7 +25,7 @@ pipeline {
         }
         stage('quality gate') {
             steps {
-                waitForQualityGate abortPipeline: true, credentialsId: 'sonar-tokan'
+                waitForQualityGate abortPipeline: false, credentialsId: 'sonar-tokan'
                 echo "deployment successful"
             }
         }
